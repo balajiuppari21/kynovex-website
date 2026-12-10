@@ -20,10 +20,13 @@ Update later: upload files, `sudo bash deploy/update.sh`. Logs: `journalctl -u k
 **Back up** `/opt/kynovex/data` (database + uploads) regularly.
 Hosts like Render/Railway work too, but need a persistent disk mounted and `DATA_DIR` pointed at it (otherwise content is lost on redeploy).
 
-## Deploy on Suga (persistent volume)
-1. Push this folder to a GitHub repo (`.env`, `data`, `node_modules` are git-ignored).
-2. Suga dashboard → New project → pick the repo (install the Suga GitHub App if asked). Suga detects Node and runs `npm start`.
-3. Add a **Volume** to the canvas, drop it on the app container, set the mount path to `/data`. Keep **1 replica**.
-4. Add env vars on the app container: `DATA_DIR=/data`, `ADMIN_USER`, `ADMIN_PASSWORD` (sensitive), `SESSION_SECRET` (sensitive), `SITE_URL`. Make sure the container port matches `PORT` (default 3000).
-5. Click **Apply**. Open the public URL; admin is at `/admin-dashboard`. Attach your own domain from the dashboard.
-Use **Backup / Restore** in the admin sidebar regularly (content is saved to a file; uploaded images live on the volume).
+## Deploy on Suga (with PostgreSQL, no volume needed)
+1. Push this folder to GitHub. In Suga create a project from the repo (it runs `npm start`).
+2. Canvas -> **+ Add** -> **PostgreSQL**. Note its service name and its `POSTGRES_PASSWORD` variable.
+3. On the website service add env vars: `DATABASE_URL` = `postgresql://postgres:PASSWORD@SERVICE-NAME:5432/postgres`, `ADMIN_USER`, `ADMIN_PASSWORD` (sensitive), `SESSION_SECRET` (sensitive), `SITE_URL`.
+4. Click **Deploy**. Open the public URL; admin is at `/admin-dashboard`.
+When `DATABASE_URL` is set, all content AND uploaded images are stored in PostgreSQL. Without it the site uses local files (`data` folder) — ideal for your own PC.
+Use **Backup / Restore** in the admin sidebar regularly (backup = text content; images stay in the database).
+
+## Certificates
+Admin -> **Certificates** -> Add: student name, course, dates. An ID like KYX-2026-AB12CD is generated automatically. Use **Certificate** to open the printable certificate (Print / Save as PDF) with a QR code; scanning it opens `/verify/ID`, which shows the verified details. Untick **Valid** to revoke. Set signatory name + signature image in **Site Settings**. Set `SITE_URL` to your final domain before printing certificates, so the QR codes keep working.
