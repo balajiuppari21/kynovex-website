@@ -80,6 +80,17 @@ const certificateHtml=(c,qr,site,base)=>`<!doctype html><html lang="en"><head><m
 <div class="cert"><div class="in"><img class="logo" src="${esc(site.logo||"/img/logo.png")}" alt="${esc(site.company_name)}"><h1>CERTIFICATE</h1><div class="sub">OF COMPLETION</div><div class="t">This is to certify that</div><div class="name">${esc(c.student_name)}</div><div class="t">has successfully completed the program</div><div class="course">${esc(c.course)}</div>
 <div class="meta">${[c.duration&&"Duration: "+esc(c.duration),c.grade&&"Grade: "+esc(c.grade),c.completion_date&&"Completed on "+fmtD(c.completion_date)].filter(Boolean).join(" &nbsp;•&nbsp; ")}</div>
 <div class="foot"><div class="sig">${site.signature?`<img src="${esc(site.signature)}" alt="">`:`<div style="height:14mm"></div>`}<div class="line"><b>${esc(site.signatory||"Authorized Signatory")}</b><br>${esc(site.company_name)}</div></div>
-<div class="qr">${qr}<small>Scan to verify<br><b>${esc(c.cert_id)}</b></small></div><div><div style="height:14mm;display:flex;align-items:flex-end;justify-content:center">${fmtD(c.issued_date)}</div><div class="line"><b>Date of issue</b></div></div></div>
+<div class="qr">
+  <div class="credits">
+    Credit Points: ${esc(c.credit_points ?? 0)}
+  </div>
+
+  ${qr}
+
+  <small>
+    Scan to verify<br>
+    <b>${esc(c.cert_id)}</b>
+  </small>
+</div><div><div style="height:14mm;display:flex;align-items:flex-end;justify-content:center">${fmtD(c.issued_date)}</div><div class="line"><b>Date of issue</b></div></div></div>
 <div class="vu">Verify at ${esc(base)}/verify/${esc(c.cert_id)}</div></div></div></body></html>`;
 module.exports={pages,layout,pub,esc,verifyForm,verifyPage,certificateHtml};
