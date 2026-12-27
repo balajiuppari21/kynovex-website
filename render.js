@@ -85,8 +85,7 @@ const certificateHtml=(c,qr,site,base)=>`<!doctype html><html lang="en"><head><m
 <div class="foot"><div class="sig">${site.signature?`<img src="${esc(site.signature)}" alt="">`:`<div style="height:14mm"></div>`}<div class="line"><b>${esc(site.signatory||"Authorized Signatory")}</b><br>${esc(site.company_name)}</div></div>
 <div class="qr">
   <div class="credits">
-    <strong>This Certificate Carries ${esc(c.credit_points ?? 0)} Credits</strong>
-    <hr>
+    <strong>This certificate carries ${esc(c.credit_points ?? 0)} Credits.</strong>
   </div>
 
   ${qr}
@@ -95,6 +94,7 @@ const certificateHtml=(c,qr,site,base)=>`<!doctype html><html lang="en"><head><m
     Scan to verify<br>
     <b>${esc(c.cert_id)}</b>
   </small>
+</div>
 </div><div><div style="height:14mm;display:flex;align-items:flex-end;justify-content:center">${fmtD(c.issued_date)}</div><div class="line"><b>Date of issue</b></div></div></div>
 <div class="vu">Verify at ${esc(base)}/verify/${esc(c.cert_id)}</div></div></div></body></html>`;
 module.exports={pages,layout,pub,esc,verifyForm,verifyPage,certificateHtml};
