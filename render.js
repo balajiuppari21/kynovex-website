@@ -79,10 +79,14 @@ const certificateHtml=(c,qr,site,base)=>`<!doctype html><html lang="en"><head><m
 <div class="bar"><button onclick="window.print()">Print / Save as PDF</button><a href="/verify/${esc(c.cert_id)}">Verification page</a></div>
 <div class="cert"><div class="in"><img class="logo" src="${esc(site.logo||"/img/logo.png")}" alt="${esc(site.company_name)}"><h1>CERTIFICATE</h1><div class="sub">OF COMPLETION</div><div class="t">This is to certify that</div><div class="name">${esc(c.student_name)}</div><div class="t">has successfully completed the program</div><div class="course">${esc(c.course)}</div>
 <div class="meta">${[c.duration&&"Duration: "+esc(c.duration),c.grade&&"Grade: "+esc(c.grade),c.completion_date&&"Completed on "+fmtD(c.completion_date)].filter(Boolean).join(" &nbsp;•&nbsp; ")}</div>
+<div class="credits">
+  This certificate carries ${esc(c.credit_points || 0)} Credits.
+</div>
 <div class="foot"><div class="sig">${site.signature?`<img src="${esc(site.signature)}" alt="">`:`<div style="height:14mm"></div>`}<div class="line"><b>${esc(site.signatory||"Authorized Signatory")}</b><br>${esc(site.company_name)}</div></div>
 <div class="qr">
   <div class="credits">
-    Credit Points: ${esc(c.credit_points ?? 0)}
+    <strong>This Certificate Carries ${esc(c.credit_points ?? 0)} Credits</strong>
+    <hr>
   </div>
 
   ${qr}

@@ -751,8 +751,11 @@ footer {
     }
 
     .credits {
-        font-size: 12px;
-        padding: 7px 9px;
+    font-size: 14px;
+    font-weight: 800;
+    color: #1d4ed8;
+    text-align: center;
+    margin-bottom: 10px;
     }
 }
 
