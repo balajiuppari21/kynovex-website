@@ -64,32 +64,32 @@ const verifyForm=()=>({title:"Verify Certificate",desc:"Verify a Kynovex certifi
 const verifyPage=(c,id)=>{const row=(k,v)=>v?`<tr><td>${k}</td><td>${v}</td></tr>`:"";
  if(!c)return {title:"Verify Certificate",robots:1,body:head("Certificate Verification")+`<div class="glass vbox"><div class="vb bad">✖ Not found</div><p>No certificate with ID <b>${esc(id)}</b> exists in our records. Please check the ID and try again, or <a href="/contact"><u>contact us</u></a>.</p><a class="btn" href="/verify">Try another ID</a></div>`};
  if(c.published===false)return {title:"Verify Certificate",robots:1,body:head("Certificate Verification")+`<div class="glass vbox"><div class="vb bad">✖ Certificate revoked</div><p>Certificate <b>${esc(c.cert_id)}</b> is no longer valid. Please <a href="/contact"><u>contact us</u></a> for details.</p></div>`};
- return {title:"Certificate Verified",robots:1,body:head("Certificate Verification")+`<div class="glass vbox"><div class="vb ok">✔ Certificate Verified</div><p>This certificate was issued by Kynovex Technologies and is valid.</p><p><b>This certificate carries ${esc(c.credit_points || 0)} Credits.</b></p><table class="vt">${row("Student",esc(c.student_name))}${row("Course / Program",esc(c.course))}${row("Duration",esc(c.duration))}${row("Grade / Remarks",esc(c.grade))}${row("Completed on",fmtD(c.completion_date))}${row("Issued on",fmtD(c.issued_date))}${row("Certificate ID",esc(c.cert_id))}</table><a class="btn" href="/certificate/${esc(c.cert_id)}" target="_blank">View certificate</a></div>`}};
-const certificateHtml=(c,qr,site,base)=>`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Certificate - ${esc(c.student_name)}</title><style>
-@page{size:A4 landscape;margin:0}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{margin:0;background:#e5e7eb;font-family:Georgia,"Times New Roman",serif;color:#0a1030}
-.bar{text-align:center;padding:14px;font-family:system-ui,sans-serif}.bar button,.bar a{display:inline-block;margin:0 6px;padding:10px 22px;border:0;border-radius:99px;background:linear-gradient(90deg,#8b5cf6,#3b82f6);color:#fff;font:600 14px system-ui;cursor:pointer;text-decoration:none}
-.cert{width:297mm;height:210mm;margin:0 auto 20px;background:#fff;padding:11mm;box-shadow:0 4px 30px #0003;position:relative;overflow:hidden}
-.cert:before{content:"";position:absolute;top:0;left:0;width:90mm;height:90mm;background:linear-gradient(135deg,#1d4ed8,#8b5cf6);clip-path:polygon(0 0,100% 0,0 100%);opacity:.9}.cert:after{content:"";position:absolute;bottom:0;right:0;width:90mm;height:90mm;background:linear-gradient(315deg,#1d4ed8,#8b5cf6);clip-path:polygon(100% 0,100% 100%,0 100%);opacity:.9}
-.in{position:relative;z-index:1;height:100%;border:2.5px solid #0a1030;background:#fff;padding:9mm 16mm;display:flex;flex-direction:column;align-items:center;text-align:center}.in:before{content:"";position:absolute;inset:2mm;border:1px solid #3b82f6;pointer-events:none}
-.logo{height:24mm;margin-bottom:2mm}h1{font-size:34pt;letter-spacing:.18em;margin:0;font-weight:700}.sub{letter-spacing:.35em;font-size:11pt;color:#3b82f6;margin:1mm 0 5mm;font-family:system-ui,sans-serif}
-.t{font-style:italic;font-size:13pt;margin:2mm 0}.name{font-size:36pt;font-style:italic;border-bottom:1.5px solid #0a1030;padding:0 12mm 1mm;margin:2mm 0 4mm;max-width:100%}.course{font-size:21pt;font-weight:700;color:#1d4ed8;margin:2mm 0}.meta{font-size:11.5pt;color:#334155;margin-top:2mm}
-.foot{margin-top:auto;width:100%;display:flex;justify-content:space-between;align-items:flex-end;font-size:10.5pt}.foot>div{width:70mm}.sig img{height:14mm;display:block;margin:0 auto}.line{border-top:1.5px solid #0a1030;margin-top:1mm;padding-top:1mm}
-.qr svg{width:28mm;height:28mm;display:block;margin:0 auto}.qr small{display:block;font:9pt system-ui,sans-serif;margin-top:1mm}.vu{font:8.5pt system-ui,sans-serif;color:#475569;margin-top:3mm}
+ return {title:"Certificate Verified",robots:1,body:head("Certificate Verification")+`<div class="glass vbox"><div class="vb ok">✔ Certificate Verified</div><p>This certificate was issued by Kynovex Technologies and is valid.</p>${c.credit_points?`<p><b>This certificate carries ${esc(c.credit_points)} Credits.</b></p>`:""}<table class="vt">${row("Student",esc(c.student_name))}${row("Course / Program",esc(c.course))}${row("Duration",esc(c.duration))}${row("Grade / Remarks",esc(c.grade))}${row("Completed on",fmtD(c.completion_date))}${row("Issued on",fmtD(c.issued_date))}${row("Certificate ID",esc(c.cert_id))}</table><a class="btn" href="/certificate/${esc(c.cert_id)}" target="_blank">View certificate</a></div>`}};
+
+const certificateHtml=(c,qr,site,base)=>{const tpl=site.cert_template||"/img/certificate-template.png";return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Certificate - ${esc(c.student_name)}</title><style>
+@page{size:A4 landscape;margin:0}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:#e5e7eb;font-family:Georgia,"Times New Roman",serif;color:#0a2a6b}
+.bar{text-align:center;padding:14px;font-family:system-ui,sans-serif}.bar button,.bar a{display:inline-block;margin:0 6px;padding:10px 22px;border:0;border-radius:99px;background:linear-gradient(90deg,#0a2a6b,#1d4ed8);color:#fff;font:600 14px system-ui;cursor:pointer;text-decoration:none}
+.cert{width:297mm;height:210mm;margin:0 auto 20px;background:#fff;position:relative;overflow:hidden;box-shadow:0 4px 30px #0003}
+.bg{position:absolute;left:0;top:0;width:100%;height:100%}
+.in{position:relative;z-index:1;height:100%;padding:19mm 40mm 27mm 36mm;display:flex;flex-direction:column;align-items:center;text-align:center}
+h1{font-size:36pt;letter-spacing:.2em;margin:0;font-weight:700;color:#0a2a6b}
+.sub{letter-spacing:.4em;font-size:12pt;color:#b8860b;margin:1mm 0 6mm;font-family:system-ui,sans-serif;font-weight:600}
+.t{font-style:italic;font-size:13pt;margin:2mm 0;color:#334155}
+.name{font-size:38pt;font-style:italic;font-weight:700;color:#0a2a6b;border-bottom:1.5px solid #c8961e;padding:0 14mm 1mm;margin:2mm 0 4mm;max-width:100%}
+.course{font-size:22pt;font-weight:700;color:#1d4ed8;margin:2mm 0}.meta{font-size:11.5pt;color:#334155;margin-top:2mm}
+.credits{margin-top:3mm;font:600 12pt system-ui,sans-serif;color:#b8860b}
+.foot{margin-top:auto;width:100%;display:flex;justify-content:space-between;align-items:flex-end;font-size:10.5pt}
+.foot>div{width:54mm}.sig img{height:14mm;display:block;margin:0 auto}.line{border-top:1.5px solid #c8961e;margin-top:1mm;padding-top:1mm}
+.qr svg{width:26mm;height:26mm;display:block;margin:0 auto;background:#fff;padding:1.5mm;border:1px solid #c8961e}.qr small{display:block;font:8.5pt system-ui,sans-serif;margin-top:1mm}
+.vu{font:8pt system-ui,sans-serif;color:#475569;margin-top:2mm}
 @media screen and (max-width:1150px){.cert{zoom:.55}}@media print{body{background:#fff}.bar{display:none}.cert{margin:0;box-shadow:none}}</style></head><body>
 <div class="bar"><button onclick="window.print()">Print / Save as PDF</button><a href="/verify/${esc(c.cert_id)}">Verification page</a></div>
-<div class="cert"><div class="in"><img class="logo" src="${esc(site.logo||"/img/logo.png")}" alt="${esc(site.company_name)}"><h1>CERTIFICATE</h1><div class="sub">OF COMPLETION</div><div class="t">This is to certify that</div><div class="name">${esc(c.student_name)}</div><div class="t">has successfully completed the program</div><div class="course">${esc(c.course)}</div>
+<div class="cert"><img class="bg" src="${esc(tpl)}" alt=""><div class="in"><h1>CERTIFICATE</h1><div class="sub">OF COMPLETION</div><div class="t">This is to certify that</div><div class="name">${esc(c.student_name)}</div><div class="t">has successfully completed the program</div><div class="course">${esc(c.course)}</div>
 <div class="meta">${[c.duration&&"Duration: "+esc(c.duration),c.grade&&"Grade: "+esc(c.grade),c.completion_date&&"Completed on "+fmtD(c.completion_date)].filter(Boolean).join(" &nbsp;•&nbsp; ")}</div>
-<div class="credits"><br>
-  <strong> This certificate carries '${esc(c.credit_points || 0)}' Credits.</strong>
-</div>
+${c.credit_points?`<div class="credits">This certificate carries ${esc(c.credit_points)} Credits.</div>`:""}
 <div class="foot"><div class="sig">${site.signature?`<img src="${esc(site.signature)}" alt="">`:`<div style="height:14mm"></div>`}<div class="line"><b>${esc(site.signatory||"Authorized Signatory")}</b><br>${esc(site.company_name)}</div></div>
-<div class="qr">
-  ${qr}
-  <small>
-    Scan to verify<br>
-    <b>${esc(c.cert_id)}</b>
-  </small>
-</div>
-</div><div><div style="height:14mm;display:flex;align-items:flex-end;justify-content:center">${fmtD(c.issued_date)}</div><div class="line"><b>Date of issue</b></div></div></div>
-<div class="vu">Verify at ${esc(base)}/verify/${esc(c.cert_id)}</div></div></div></body></html>`;
+<div class="qr">${qr}<small>Scan to verify<br><b>${esc(c.cert_id)}</b></small></div>
+<div><div style="height:14mm;display:flex;align-items:flex-end;justify-content:center">${fmtD(c.issued_date)}</div><div class="line"><b>Date of issue</b></div></div></div>
+<div class="vu">Verify at ${esc(base)}/verify/${esc(c.cert_id)}</div></div></div></body></html>`};
 module.exports={pages,layout,pub,esc,verifyForm,verifyPage,certificateHtml};
